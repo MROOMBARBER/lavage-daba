@@ -12,3 +12,28 @@ body.ld-editorial #accueil .ld-hero-photo::after{background:linear-gradient(90de
 body.ld-editorial #accueil .ld-hero-content{position:relative;z-index:2}
 body.ld-editorial #accueil .ld-hero-content h1,body.ld-editorial #accueil .ld-hero-content p{filter:drop-shadow(0 2px 9px rgba(0,0,0,.55))}
 @media(prefers-reduced-motion:reduce){.ld-fixed-film__video{display:none!important}}
+
+/* SOFA CLEAN-inspired glassmorphism: fixed film visible between translucent panels. */
+:root{--ld-glass-light:rgba(246,250,255,.77);--ld-glass-edge:rgba(255,255,255,.68);--ld-glass-shadow:0 18px 55px rgba(2,12,28,.20)}
+.ld-fixed-film__shade{background:linear-gradient(180deg,rgba(2,11,22,.48),rgba(3,13,26,.28) 45%,rgba(3,12,24,.58))}
+body.ld-editorial :is(#packs,#pro-section,#services,#reservation,#quartiers,#faq,#galerie-premium){background:rgba(243,248,255,.67)!important;backdrop-filter:blur(13px) saturate(1.15);-webkit-backdrop-filter:blur(13px) saturate(1.15);border-top:1px solid rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.32)}
+body.ld-editorial :is(#zones,.ld-chapter,.ld-wash-scene,.ld-sequence,.ld-horizontal,.ld-lab){background:rgba(3,14,29,.40)!important;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+body.ld-editorial :is(#packs,#services,#faq) article{box-shadow:var(--ld-glass-shadow)!important;border-color:var(--ld-glass-edge)!important;backdrop-filter:blur(17px) saturate(1.2);-webkit-backdrop-filter:blur(17px) saturate(1.2)}
+body.ld-editorial #packs #pack-eclat{background:rgba(232,250,255,.83)!important}
+body.ld-editorial #packs #pro-gold{background:linear-gradient(140deg,rgba(8,24,44,.88),rgba(10,24,45,.75))!important;border-color:rgba(251,146,60,.85)!important}
+body.ld-editorial #packs article:not(#pack-eclat):not(#pro-gold){background:rgba(250,248,255,.83)!important}
+body.ld-editorial #services article{background:rgba(248,252,255,.76)!important}
+body.ld-editorial #faq article{background:rgba(255,255,255,.80)!important}
+body.ld-editorial header{background:rgba(249,252,255,.79)!important;backdrop-filter:blur(20px) saturate(1.35)!important;-webkit-backdrop-filter:blur(20px) saturate(1.35)!important;border-bottom:1px solid rgba(255,255,255,.58)!important}
+body.ld-editorial #mobile-menu{background:rgba(248,252,255,.96)!important}
+body.ld-editorial #accueil .ld-hero-content{max-width:1400px}
+body.ld-editorial #accueil .ld-hero-content>.ld-priced{width:fit-content;max-width:100%;padding:8px;border:1px solid rgba(255,255,255,.24);border-radius:20px;background:rgba(5,20,36,.25);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.ld-editorial #accueil .ld-hero-content .ld-priced span{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35)}
+body.ld-editorial #accueil .ld-hero-photo::after{background:linear-gradient(90deg,rgba(3,12,23,.38),rgba(3,12,23,.08) 85%)!important}
+@media(max-width:767px){
+body.ld-editorial :is(#packs,#pro-section,#services,#reservation,#quartiers,#faq,#galerie-premium){backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+body.ld-editorial :is(#packs,#services,#faq) article{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.ld-editorial #accueil .ld-hero-content{padding-inline:22px}
+body.ld-editorial #accueil .ld-hero-content>.ld-priced{padding:4px}
+}
+@media(prefers-reduced-transparency:reduce){body.ld-editorial :is(#packs,#pro-section,#services,#reservation,#quartiers,#faq,#galerie-premium){background:#f5f8fc!important;backdrop-filter:none!important}}
