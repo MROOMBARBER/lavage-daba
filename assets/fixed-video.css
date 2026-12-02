@@ -37,3 +37,22 @@ body.ld-editorial #accueil .ld-hero-content{padding-inline:22px}
 body.ld-editorial #accueil .ld-hero-content>.ld-priced{padding:4px}
 }
 @media(prefers-reduced-transparency:reduce){body.ld-editorial :is(#packs,#pro-section,#services,#reservation,#quartiers,#faq,#galerie-premium){background:#f5f8fc!important;backdrop-filter:none!important}}
+
+/* Screenshot fix: readable soft luminous red text over moving film. */
+body.ld-editorial .ld-chapter .ld-chapter-copy :is(h2,p,a,.ld-index),
+body.ld-editorial .ld-chapter .ld-chapter-copy p[style]{
+color:#ff777b!important;
+-webkit-text-fill-color:#ff777b!important;
+text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 16px rgba(255,70,90,.19)!important;
+}
+body.ld-editorial .ld-chapter .ld-chapter-copy{
+background:rgba(4,12,24,.62);
+border:1px solid rgba(255,170,175,.25);
+border-radius:24px;
+padding:clamp(22px,4vw,42px);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+box-shadow:0 20px 55px rgba(0,0,0,.20);
+}
+body.ld-editorial .ld-chapter .ld-chapter-copy a{text-decoration-color:#ff777b!important}
+@media(max-width:767px){body.ld-editorial .ld-chapter .ld-chapter-copy{padding:22px 18px}}
