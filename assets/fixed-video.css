@@ -1,0 +1,14 @@
+/* Fixed cinematic background, unobtrusive and readable on iOS Safari. */
+html{background:#06111d}
+body{isolation:isolate;min-height:100vh}
+.ld-fixed-film{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#07111f}
+.ld-fixed-film__video{display:block;width:100%;height:100%;object-fit:cover;object-position:center center;filter:saturate(1.05) contrast(1.07)}
+.ld-fixed-film__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,12,23,.66),rgba(3,12,23,.48) 44%,rgba(3,12,23,.72))}
+body.ld-editorial{background:transparent!important}
+body.ld-editorial #accueil{background:transparent!important;isolation:isolate}
+body.ld-editorial #accueil .ld-hero-photo{background:transparent!important}
+body.ld-editorial #accueil .ld-hero-photo img{opacity:0!important}
+body.ld-editorial #accueil .ld-hero-photo::after{background:linear-gradient(90deg,rgba(3,12,23,.66),rgba(3,12,23,.16) 85%)!important}
+body.ld-editorial #accueil .ld-hero-content{position:relative;z-index:2}
+body.ld-editorial #accueil .ld-hero-content h1,body.ld-editorial #accueil .ld-hero-content p{filter:drop-shadow(0 2px 9px rgba(0,0,0,.55))}
+@media(prefers-reduced-motion:reduce){.ld-fixed-film__video{display:none!important}}
