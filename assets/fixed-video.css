@@ -38,9 +38,38 @@ body.ld-editorial #accueil .ld-hero-content>.ld-priced{padding:4px}
 }
 @media(prefers-reduced-transparency:reduce){body.ld-editorial :is(#packs,#pro-section,#services,#reservation,#quartiers,#faq,#galerie-premium){background:#f5f8fc!important;backdrop-filter:none!important}}
 
-/* Only the manifesto description is light red; all other text retains its original color. */
-body.ld-editorial .ld-chapter .ld-chapter-copy > p:not(.ld-index):not([style]):not(.mt-5){
-color:#ff777b!important;
--webkit-text-fill-color:#ff777b!important;
-text-shadow:0 2px 9px rgba(0,0,0,.68)!important;
+
+/* Keep the cinematic design, with a readable static fallback. */
+.ld-fixed-film__shade{background:linear-gradient(180deg,rgba(2,11,22,.64),rgba(3,13,26,.54) 45%,rgba(3,12,24,.74))}
+body.ld-editorial #accueil .ld-hero-photo img{opacity:1!important}
+body.ld-editorial.ld-film-playing #accueil .ld-hero-photo img{opacity:0!important}
+body.ld-editorial #accueil .ld-hero-photo::after{background:linear-gradient(90deg,rgba(3,12,23,.72),rgba(3,12,23,.36) 85%),linear-gradient(0deg,rgba(3,12,23,.75),transparent 70%)!important}
+body.ld-editorial .ld-chapter .ld-chapter-copy{background:#f5f8fc;border:1px solid rgba(255,255,255,.55);border-radius:24px;padding:clamp(20px,4vw,42px)}
+body.ld-editorial .ld-chapter .ld-chapter-copy h2{color:#102337}
+body.ld-editorial .ld-chapter .ld-chapter-copy > p:not(.ld-index):not([style]){color:#34465a}
+body.ld-editorial .ld-chapter .ld-chapter-copy .ld-index{color:#34465a}
+body.ld-editorial .ld-chapter .ld-chapter-copy a:not(.ld-btn){color:#0b526b}
+body.ld-editorial .ld-chapter .ld-chapter-copy:has(.ld-manifesto-description){background:#091625}
+body.ld-editorial .ld-chapter .ld-chapter-copy:has(.ld-manifesto-description) h2,
+body.ld-editorial .ld-chapter .ld-chapter-copy:has(.ld-manifesto-description) .ld-index{color:#fff}
+body.ld-editorial .ld-chapter .ld-chapter-copy:has(.ld-manifesto-description) a:not(.ld-btn){color:#fff}
+body.ld-editorial .ld-chapter .ld-chapter-copy > .ld-manifesto-description{color:#ff9295!important;-webkit-text-fill-color:#ff9295!important}
+body.ld-editorial .ld-chapter .ld-chapter-copy:has(.ld-manifesto-description) > p.mt-5{color:#a7f3d0!important}
+.ld-mobile-booking{display:none}
+@media(max-width:767px){
+  body.ld-editorial :is(#packs,#pro-section,#services,#reservation,#quartiers,#faq,#galerie-premium){background:rgba(243,248,255,.95)!important}
+  body.ld-editorial :is(#packs,#services,#faq) article,
+  body.ld-editorial :is(#packs,#pro-section,#services,#reservation,#quartiers,#faq,#galerie-premium,#zones,.ld-chapter,.ld-wash-scene,.ld-sequence,.ld-horizontal,.ld-lab,header),
+  body.ld-editorial #accueil .ld-hero-content>.ld-priced,
+  body.ld-editorial [aria-label="Réservation rapide"]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  body.ld-editorial header{background:#f9fcff!important}
+  body.ld-editorial #accueil .ld-hero-conversion{grid-template-columns:1fr!important}
+  body.ld-editorial #accueil .ld-hero-conversion .ld-hero-wa,
+  body.ld-editorial #accueil .ld-hero-conversion button.ld-tarifs-fire{font-size:15px!important;min-height:52px!important}
+  .ld-mobile-booking{position:fixed;z-index:60;inset:auto 0 0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #dce6ec;box-shadow:0 -4px 18px #0002}
+  .ld-mobile-booking a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 12px;border-radius:12px;text-decoration:none;font:700 15px/1.25 system-ui,sans-serif;color:#fff;background:#075985;flex:1}
+  .ld-mobile-booking a[data-cta="sticky_whatsapp"]{background:#087b4c;flex:2}
+  body.ld-has-mobile-booking{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 }
+@media(max-width:720px){.sticky{z-index:60;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.sticky .btn{min-height:52px}body:has(.sticky) footer{padding-bottom:calc(95px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.ld-fixed-film__video{display:none!important}}
