@@ -1,1 +1,22 @@
-(()=>{"use strict";const v=document.querySelector(".ld-fixed-film__video");if(!v)return;v.muted=true;v.defaultMuted=true;v.volume=0;v.setAttribute("muted","");v.playsInline=true;const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");if(reduce.matches||navigator.connection?.saveData){v.pause();v.removeAttribute("autoplay");return}const start=()=>{if(document.visibilityState==="visible")v.play().catch(()=>{});else v.pause()};document.addEventListener("visibilitychange",start,{passive:true});start()})();
+(()=>{"use strict";
+const v=document.querySelector(".ld-fixed-film__video");
+if(!v)return;
+const source=v.querySelector("source[data-src]");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const mobile=matchMedia("(max-width: 767px)");
+const connection=navigator.connection;
+const allowed=()=>!reduce.matches&&!mobile.matches&&!connection?.saveData&&!/^(slow-2g|2g|3g)$/.test(connection?.effectiveType||"");
+let ready=false,scheduled=false;
+v.muted=true;v.defaultMuted=true;v.playsInline=true;
+const clear=()=>document.body.classList.remove("ld-film-playing");
+v.addEventListener("playing",()=>document.body.classList.add("ld-film-playing"));
+v.addEventListener("error",clear);v.addEventListener("pause",clear);
+source?.addEventListener("error",clear);
+const stop=()=>{v.pause();clear();if(ready){source?.removeAttribute("src");v.removeAttribute("src");v.load();ready=false;}};
+const start=()=>{scheduled=false;if(!allowed()||document.hidden||!source)return;
+if(!ready){source.src=source.dataset.src;v.load();ready=true;}
+v.play().catch(clear);};
+const sync=()=>{if(!allowed()){stop();return;}if(document.hidden){v.pause();return;}if(scheduled)return;scheduled=true;if("requestIdleCallback" in window)requestIdleCallback(start,{timeout:2500});else setTimeout(start,1200);};
+const init=()=>{document.addEventListener("visibilitychange",sync);reduce.addEventListener?.("change",sync);mobile.addEventListener?.("change",sync);connection?.addEventListener?.("change",sync);sync();};
+if(document.readyState==="complete")init();else window.addEventListener("load",init,{once:true});
+})();
