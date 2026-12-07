@@ -461,7 +461,7 @@ WhatsApp: 06 61 38 91 43
 <div class="ld-scroll-cue" aria-hidden="true">Scroll to explore</div>
 </div></section>
 
-<section class="ld-chapter" aria-labelledby="ld-manifeste-title"><div class="ld-chapter-inner"><div class="ld-chapter-copy"><p class="ld-index mb-6">01 / L'ART DU DÉTAIL</p><h2 id="ld-manifeste-title" class="ld-display mb-8" data-ld-words>Votre voiture. Notre attention.</h2><p>De la première goutte de shampoing à la finition, chaque détail compte. Lavage Daba se déplace chez vous à Casablanca pour un entretien intérieur et extérieur pensé autour de votre véhicule.</p><p class="mt-5" style="color:#14523c;font-weight:800">🇮🇹 Produits de soin automobile italiens</p><a href="#services" class="inline-flex mt-7 font-bold underline underline-offset-8">Explorer nos prestations ↗</a></div><figure class="ld-shot ld-mask"><img src="https://i.postimg.cc/7PpjpRDJ/6FE4D274-727D-4015-AED3-9FDBE104FD2A.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration d'un lavage de voiture sportive avec mousse de shampoing"><figcaption class="ld-shot-label">THE DETAIL / CASA</figcaption></figure></div></section>
+<section class="ld-chapter" aria-labelledby="ld-manifeste-title"><div class="ld-chapter-inner"><div class="ld-chapter-copy"><p class="ld-index mb-6">01 / L'ART DU DÉTAIL</p><h2 id="ld-manifeste-title" class="ld-display mb-8" data-ld-words>Votre voiture. Notre attention.</h2><p class="ld-manifesto-description">De la première goutte de shampoing à la finition, chaque détail compte. Lavage Daba se déplace chez vous à Casablanca pour un entretien intérieur et extérieur pensé autour de votre véhicule.</p><p class="mt-5" style="color:#14523c;font-weight:800">🇮🇹 Produits de soin automobile italiens</p><a href="#services" class="inline-flex mt-7 font-bold underline underline-offset-8">Explorer nos prestations ↗</a></div><figure class="ld-shot ld-mask"><img src="https://i.postimg.cc/7PpjpRDJ/6FE4D274-727D-4015-AED3-9FDBE104FD2A.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration d'un lavage de voiture sportive avec mousse de shampoing"><figcaption class="ld-shot-label">THE DETAIL / CASA</figcaption></figure></div></section>
 <section class="ld-wash-scene" aria-labelledby="ld-scene-title"><img class="ld-scene-photo" src="https://i.postimg.cc/dQzgzfvk/EFFD0FFE-7476-474B-AB97-6537E01A7395.png" alt="Illustration artistique de lavage premium d’une voiture sportive" width="1672" height="941" loading="lazy" decoding="async"><div class="ld-wash-shade" aria-hidden="true"></div><span class="ld-scene-index" aria-hidden="true">02</span><div class="ld-scene-copy"><p class="ld-index mb-5">02 / IMMERSIVE EXPERIENCE</p><h2 id="ld-scene-title" class="ld-display mb-6" data-ld-words>Chaque reflet raconte une histoire.</h2><p class="text-lg text-slate-100 max-w-xl leading-relaxed">Nettoyage, soin, précision. Une expérience premium sans vous déplacer.</p></div></section>
 <!-- PACKS -->
 
@@ -1600,6 +1600,7 @@ Lavage VIP Complet (800 DH)
 </div>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-7 text-center text-xs text-slate-500">
+  <a href="/lavage-auto-domicile-casablanca/" class="hover:text-white underline underline-offset-4">Prix et tarifs du lavage à Casablanca</a><span class="mx-2">·</span>
   <a href="/nettoyage-interieur-voiture-casablanca/" class="hover:text-white underline underline-offset-4">Nettoyage intérieur voiture Casablanca</a>
   <span class="mx-2">·</span>
   <a href="/lavage-complet-voiture-casablanca/" class="hover:text-white underline underline-offset-4">Lavage complet voiture Casablanca</a>
@@ -1681,6 +1682,7 @@ if (bookingForm) {
     if (!quartier) { otherInput.focus(); return; }
     if (!voiture) { vehicleOtherInput.focus(); return; }
     const message = 'Bonjour Lavage Daba, je veux un lavage à domicile à Casablanca (' + pack + ').\nQuartier : ' + quartier + '\nVoiture : ' + voiture + '\nPouvez-vous me confirmer la disponibilité ?';
+    if (typeof window.ldTrackBooking === 'function') window.ldTrackBooking(pack);
     window.location.href = 'https://wa.me/212661389143?text=' + encodeURIComponent(message);
   });
 }
@@ -1689,5 +1691,6 @@ if (bookingForm) {
 
 <script defer src="/assets/editorial.js"></script>
 <script defer src="/assets/fixed-video.js"></script>
+<script defer src="/assets/conversion.js"></script>
 </body>
 </html>

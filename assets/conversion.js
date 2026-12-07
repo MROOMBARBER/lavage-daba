@@ -1,1 +1,20 @@
-(()=>{'use strict';const storageKey='ld-entry';try{if(!sessionStorage.getItem(storageKey))sessionStorage.setItem(storageKey,location.pathname+location.search)}catch(_){}document.addEventListener('click',e=>{const link=e.target.closest('a[href*="wa.me/"],a[href^="tel:"]');if(!link)return;const eventName=link.href.includes('wa.me/')?'whatsapp_click':'phone_click';const detail={event:eventName,cta:link.dataset.cta||link.textContent.trim().slice(0,60),page:location.pathname};if(typeof window.gtag==='function')window.gtag('event',eventName,{cta_location:detail.cta,page_path:detail.page});if(Array.isArray(window.dataLayer))window.dataLayer.push(detail);});})();
+(()=>{'use strict';
+const key='ld-entry';
+let entry=location.pathname;
+try{if(!sessionStorage.getItem(key))sessionStorage.setItem(key,entry);entry=sessionStorage.getItem(key)||entry}catch(_){}
+function track(name,cta,pack){
+ const params={cta_location:cta,page_path:location.pathname,entry_path:entry};
+ if(pack)params.pack=pack;
+ if(typeof window.gtag==='function')window.gtag('event',name,params);
+ else {window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:name,...params});}
+}
+window.ldTrackBooking=pack=>{track('booking_submit','booking_form',pack);track('whatsapp_click','booking_form',pack)};
+document.addEventListener('click',e=>{
+ const a=e.target.closest?.('a[href]');if(!a)return;
+ const wa=a.hostname==='wa.me',phone=a.protocol==='tel:';if(!wa&&!phone)return;
+ const cta=a.dataset.cta||(a.closest('.ld-hero-conversion')?'hero':a.closest('header')?'header':a.closest('[aria-label="Réservation rapide"],.ld-service-sticky,.sticky')?'sticky':a.closest('footer')?'footer':'content');
+ const msg=wa?(new URL(a.href).searchParams.get('text')||''):'';
+ const pack=/VIP/i.test(msg)?'VIP Complet':/Pro Gold/i.test(msg)?'Pro Gold':/Éclat/i.test(msg)?'Éclat':undefined;
+ track(wa?'whatsapp_click':'phone_click',cta,pack);
+},true);
+})();
