@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://lavagedaba.com/">
   <meta name="theme-color" content="#060e13">
   <link rel="icon" type="image/svg+xml" href="/assets/signature.svg">
+  <link rel="preload" href="/assets/img/lavage-mobile.avif" media="(max-width: 760px)" type="image/avif" as="image" fetchpriority="high">
   <link rel="preload" href="/assets/fonts/dm-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <script defer src="/assets/site.js"></script>
@@ -31,7 +32,7 @@
 <a class="skip" href="#packs">Aller aux formules</a>
 <header class="header">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Lavage Daba, accueil">
+    <a class="brand" href="/" aria-label="LavageDaba, accueil">
       <img width="40" height="42" src="/assets/signature.svg" alt="">
       <span>Lavage<span>Daba</span></span></a>
     <nav aria-label="Principal" id="nav">
@@ -64,11 +65,11 @@
   <div class="wrap stage">
     <div class="intro">
       <p class="place"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-pin"/></svg>Casablanca</p>
-      <h1 id="main-title">Lavage auto <span>à domicile.</span><span class="sr"> à Casablanca</span></h1>
+      <h1 id="main-title">Lavage auto <span>à domicile<span aria-hidden="true">.</span></span><span class="sr"> à Casablanca</span></h1>
       <p class="lead">Intérieur et extérieur, chez vous ou au bureau.<br>Dès <strong>100 DH</strong>, déplacement inclus.</p>
       <div class="actions">
         <a class="button primary" aria-label="Réserver sur WhatsApp" data-cta="hero" data-pack="" href="https://wa.me/212661389143?text=Bonjour%20Lavage%20Daba%2C%20je%20souhaite%20r%C3%A9server%20un%20lavage%20auto%20%C3%A0%20domicile%20%C3%A0%20Casablanca.%20Quels%20sont%20vos%20prochains%20cr%C3%A9neaux%20%3F" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-wa"/></svg>Réserver sur WhatsApp</a>
-        <a class="button secondary" href="#packs">Voir les tarifs<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-down"/></svg></a>
+        <a class="button secondary" href="#packs"><span class="wide">Voir les tarifs</span><span class="compact">Nos tarifs</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-down"/></svg></a>
       </div>
       <div class="assurances">
         <span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-clock"/></svg>7j/7 · 8h – 20h</span>
@@ -91,7 +92,11 @@
 
   <div class="cards"><article id="pack-eclat" class="pack ">
         <div class="pack-img">
-          <img width="720" height="476" loading="lazy" decoding="async" src="/assets/img/mousse.webp" alt="">
+          <picture>
+            <source type="image/avif" sizes="(max-width: 760px) 89vw, (max-width: 1540px) 29vw, 435px"
+              srcset="/assets/img/mousse-small.avif 468w, /assets/img/mousse.avif 720w">
+            <img width="720" height="476" loading="lazy" fetchpriority="low" decoding="async" src="/assets/img/mousse.webp" alt="">
+          </picture>
           <span class="time"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-clock"/></svg>45 min</span>
         </div>
         <div class="pack-body">
@@ -102,7 +107,11 @@
         </div>
       </article><article id="pro-gold" class="pack featured">
         <div class="pack-img">
-          <img width="720" height="476" loading="lazy" decoding="async" src="/assets/img/jantes.webp" alt="">
+          <picture>
+            <source type="image/avif" sizes="(max-width: 760px) 89vw, (max-width: 1540px) 29vw, 435px"
+              srcset="/assets/img/jantes-small.avif 468w, /assets/img/jantes.avif 720w">
+            <img width="720" height="476" loading="lazy" fetchpriority="low" decoding="async" src="/assets/img/jantes.webp" alt="">
+          </picture>
           <span class="time"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-clock"/></svg>1 h 15</span><span class="badge"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-star"/></svg> Le plus choisi</span>
         </div>
         <div class="pack-body">
@@ -113,7 +122,11 @@
         </div>
       </article><article id="vip-complet" class="pack ">
         <div class="pack-img">
-          <img width="720" height="476" loading="lazy" decoding="async" src="/assets/img/cuir.webp" alt="">
+          <picture>
+            <source type="image/avif" sizes="(max-width: 760px) 89vw, (max-width: 1540px) 29vw, 435px"
+              srcset="/assets/img/cuir-small.avif 468w, /assets/img/cuir.avif 720w">
+            <img width="720" height="476" loading="lazy" fetchpriority="low" decoding="async" src="/assets/img/cuir.webp" alt="">
+          </picture>
           <span class="time"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-clock"/></svg>2 h 30 et +</span>
         </div>
         <div class="pack-body">
@@ -141,7 +154,7 @@
       <ol>
         <li><h3>Choisissez votre formule</h3><p>Indiquez votre quartier et le modèle de votre voiture.</p></li>
         <li><h3>Envoyez votre demande</h3><p>Vérifiez le message dans WhatsApp. Notre équipe confirme le lieu et l’heure avec vous.</p></li>
-        <li><h3>Gardez votre voiture sur place</h3><p>On arrive avec le matériel et les produits. Vous réglez sur place après le lavage.</p></li>
+        <li><h3>On lave votre voiture sur place</h3><p>On arrive avec le matériel et les produits. Vous réglez sur place après le lavage.</p></li>
       </ol>
     </div>
     <form id="booking-form" hidden>
@@ -169,7 +182,8 @@
 </section>
 <section id="services" class="wrap split block services">
   <div class="portrait" id="galerie-premium">
-    <img width="720" height="476" loading="lazy" decoding="async" src="/assets/img/domicile.webp" alt="Illustration du séchage de la carrosserie à la microfibre">
+    <picture><source type="image/avif" srcset="/assets/img/domicile.avif">
+    <img width="720" height="476" loading="lazy" fetchpriority="low" decoding="async" src="/assets/img/domicile.webp" alt="Illustration du séchage de la carrosserie à la microfibre"></picture>
   </div>
   <div id="pro-section">
     <p class="kicker">Nos prestations</p>
@@ -198,7 +212,7 @@
 </main>
 <footer id="contact"><div class="wrap">
   <div class="foot-top">
-    <div><a class="brand" href="/" aria-label="Lavage Daba, accueil">
+    <div><a class="brand" href="/" aria-label="LavageDaba, accueil">
       <img width="40" height="42" src="/assets/signature.svg" alt="">
       <span>Lavage<span>Daba</span></span></a><p>Casablanca, Maroc · Tous les jours de 8h à 20h</p></div>
     <a href="tel:+212661389143" class="phone" data-cta="footer" aria-label="Appeler le 06 61 38 91 43"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><use href="#i-phone"/></svg><span>06 61 38 91 43</span></a>
@@ -207,7 +221,7 @@
   <nav aria-label="Pied de page">
     <a href="/lavage-auto-domicile-casablanca/">Tarifs à Casablanca</a><a href="/zones-desservies/">Zones desservies</a>
     <a href="/nettoyage-interieur-voiture-casablanca/">Nettoyage intérieur</a><a href="/lavage-complet-voiture-casablanca/">Lavage complet</a>
-    <a href="/support.html">Assistance</a><a href="/confidentialite.html">Confidentialité</a>
+    <a href="/support.html">Assistance</a><a href="/confidentialite.html">Confidentialité de l’application</a>
   </nav>
   <div class="credits"><span>© 2026 Lavage Daba</span><span>Visuels d’illustration</span></div>
 </div></footer>

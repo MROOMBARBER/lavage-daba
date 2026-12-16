@@ -21,7 +21,9 @@ jobs:
           git diff --exit-code
           node --check assets/site.js
       - name: Install test tools
-        run: npm install --no-save --no-package-lock playwright@1.56.1 lighthouse@12.4.0
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1 lighthouse@12.4.0
+          npx playwright install chromium --no-shell
       - name: Capture layouts and check ordering in Chrome
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/server.log 2>&1 &
@@ -32,6 +34,7 @@ jobs:
         run: |
           python3 -m http.server 4174 --bind 127.0.0.1 > /tmp/lh.log 2>&1 &
           mkdir -p reports
+          export CHROME_PATH="$(node -p 'require("playwright").chromium.executablePath()')"
           for device in mobile desktop; do
             flags=()
             if [ "$device" = desktop ]; then flags+=(--preset=desktop); fi

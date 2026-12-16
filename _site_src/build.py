@@ -54,6 +54,7 @@ def page_head(path, faq):
   <link rel="canonical" href="{url}">
   <meta name="theme-color" content="#060e13">
   <link rel="icon" type="image/svg+xml" href="/assets/signature.svg">
+  <link rel="preload" href="/assets/img/lavage-mobile.avif" media="(max-width: 760px)" type="image/avif" as="image" fetchpriority="high">
   <link rel="preload" href="/assets/fonts/dm-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <script defer src="/assets/site.js"></script>
@@ -74,7 +75,7 @@ def page_head(path, faq):
 
 
 def brand():
-    return """<a class="brand" href="/" aria-label="Lavage Daba, accueil">
+    return """<a class="brand" href="/" aria-label="LavageDaba, accueil">
       <img width="40" height="42" src="/assets/signature.svg" alt="">
       <span>Lavage<span>Daba</span></span></a>"""
 
@@ -133,7 +134,7 @@ def hero(path):
         heading = f"Lavage auto <span>à {zone}.</span>"
     else:
         heading = {
-            "/": 'Lavage auto <span>à domicile.</span><span class="sr"> à Casablanca</span>',
+            "/": 'Lavage auto <span>à domicile<span aria-hidden="true">.</span></span><span class="sr"> à Casablanca</span>',
             CITY: 'Lavage auto <span>à Casablanca.</span>',
             AREA: 'Nos zones <span>à Casablanca.</span>',
             VIP: 'Lavage auto <span>VIP Complet.</span>',
@@ -150,7 +151,7 @@ def hero(path):
         lead = 'Lavage intérieur et extérieur à domicile.<br>Dès <strong>100 DH</strong>, sur rendez-vous.'
     if zone == "Bouskoura":
         lead = 'Lavage à domicile dès <strong>100 DH</strong>.<br>Déplacement et tarif total à confirmer.'
-    secondary = ("#zones", "Voir les quartiers") if path == AREA else ("#packs", "Voir les tarifs")
+    secondary = ("#zones", "Voir les quartiers", "Quartiers") if path == AREA else ("#packs", "Voir les tarifs", "Nos tarifs")
     location = "Bouskoura" if zone == "Bouskoura" else "Casablanca"
     return f"""<section class="hero" aria-labelledby="main-title">
   <div class="scene" aria-hidden="true">
@@ -164,7 +165,7 @@ def hero(path):
       <p class="lead">{lead}</p>
       <div class="actions">
         {whatsapp(path,"hero","Réserver sur WhatsApp")}
-        <a class="button secondary" href="{secondary[0]}">{secondary[1]}{icon('down')}</a>
+        <a class="button secondary" href="{secondary[0]}"><span class="wide">{secondary[1]}</span><span class="compact">{secondary[2]}</span>{icon('down')}</a>
       </div>
       <div class="assurances">
         <span>{icon('clock')}7j/7 · 8h – 20h</span>
@@ -187,7 +188,11 @@ def packs(path):
         items = ''.join(f'<li>{icon("check")}{x}</li>' for x in p["features"])
         markup.append(f"""<article id="{p["slug"]}" class="pack {'featured' if n==1 else ''}">
         <div class="pack-img">
-          <img width="720" height="476" loading="lazy" decoding="async" src="{IMG}{p['image']}.webp" alt="">
+          <picture>
+            <source type="image/avif" sizes="(max-width: 760px) 89vw, (max-width: 1540px) 29vw, 435px"
+              srcset="{IMG}{p['image']}-small.avif 468w, {IMG}{p['image']}.avif 720w">
+            <img width="720" height="476" loading="lazy" fetchpriority="low" decoding="async" src="{IMG}{p['image']}.webp" alt="">
+          </picture>
           <span class="time">{icon('clock')}{p["time"]}</span>{badge}
         </div>
         <div class="pack-body">
@@ -243,7 +248,7 @@ def booking(path):
       <ol>
         <li><h3>Choisissez votre formule</h3><p>Indiquez votre quartier et le modèle de votre voiture.</p></li>
         <li><h3>Envoyez votre demande</h3><p>Vérifiez le message dans WhatsApp. Notre équipe confirme le lieu et l’heure avec vous.</p></li>
-        <li><h3>Gardez votre voiture sur place</h3><p>On arrive avec le matériel et les produits. Vous réglez sur place après le lavage.</p></li>
+        <li><h3>On lave votre voiture sur place</h3><p>On arrive avec le matériel et les produits. Vous réglez sur place après le lavage.</p></li>
       </ol>
     </div>
     <form id="booking-form" hidden>
@@ -289,7 +294,7 @@ def details(path):
         rows = ''.join(f'<details><summary>{name}{icon("plus")}</summary><p>{text}</p><a class="text-link" href="{url}">Réserver à {name} {icon("arrow")}</a></details>' for url, (name, text) in AREAS.items())
         return f"""<section id="zones" class="wrap split block">
         <div id="quartiers"><p class="kicker">Casablanca et alentours</p><h2>Choisissez votre quartier<span>.</span></h2>
-        <p>Également desservis à Casablanca selon disponibilité, {', '.join(OTHERS)}. Pour une autre adresse, <a class="text-link" href="#reservation">précisez votre quartier</a>.</p></div>
+        <p>Nous intervenons aussi à {', '.join(OTHERS)}. Pour une autre adresse, <a class="text-link" href="#reservation">précisez votre quartier</a>.</p></div>
         <div>{rows}</div></section>"""
     if path in AREAS:
         zone, detail = AREAS[path]
@@ -313,7 +318,8 @@ def details(path):
 def services():
     return f"""<section id="services" class="wrap split block services">
   <div class="portrait" id="galerie-premium">
-    <img width="720" height="476" loading="lazy" decoding="async" src="{IMG}domicile.webp" alt="Illustration du séchage de la carrosserie à la microfibre">
+    <picture><source type="image/avif" srcset="{IMG}domicile.avif">
+    <img width="720" height="476" loading="lazy" fetchpriority="low" decoding="async" src="{IMG}domicile.webp" alt="Illustration du séchage de la carrosserie à la microfibre"></picture>
   </div>
   <div id="pro-section">
     <p class="kicker">Nos prestations</p>
@@ -346,7 +352,7 @@ def footer(path):
   <nav aria-label="Pied de page">
     <a href="{CITY}">Tarifs à Casablanca</a><a href="{AREA}">Zones desservies</a>
     <a href="{INTERIOR}">Nettoyage intérieur</a><a href="{VIP}">Lavage complet</a>
-    <a href="/support.html">Assistance</a><a href="/confidentialite.html">Confidentialité</a>
+    <a href="/support.html">Assistance</a><a href="/confidentialite.html">Confidentialité de l’application</a>
   </nav>
   <div class="credits"><span>© 2026 Lavage Daba</span><span>Visuels d’illustration</span></div>
 </div></footer>
@@ -359,8 +365,8 @@ def footer(path):
 def render(path):
     faq = list(QUESTIONS)
     if path in AREAS:
-        name, info = AREAS[path]
-        faq.insert(0, (f"Comment préparer un rendez-vous à {name} ?", info))
+        name, _ = AREAS[path]
+        faq.insert(0, (f"Comment réserver un lavage à {name} ?", f"Sur cette page, {name} est déjà sélectionné dans le formulaire. Choisissez une formule, indiquez la marque et le modèle, puis précisez votre emplacement et le créneau souhaité dans WhatsApp."))
     if path == INTERIOR:
         faq.insert(0, ("Peut-on réserver uniquement l’intérieur ?", "Les trois formules incluent le nettoyage intérieur et extérieur. L’intérieur seul n’est pas proposé comme prestation séparée sur le site."))
     if path == VIP:

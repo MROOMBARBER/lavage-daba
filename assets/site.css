@@ -44,6 +44,7 @@ img { display: block; max-width: 100% }
 .primary:hover { background: #73fce3 }
 .ink { color: white; background: var(--ink) }
 .ink:hover { background: #145550 }
+.compact { display: none }
 .secondary { border: 1px solid #ffffff80; background: #0e191b55; color: white }
 .secondary .ico { width: 18px; height: 18px; margin-left: 3px }
 .secondary:hover, .bar .phone:hover { background: #ffffff1f; border-color: white }
@@ -55,7 +56,7 @@ img { display: block; max-width: 100% }
 /* Navigation */
 .header { position: absolute; width: 100%; inset: 0 0 auto; z-index: 3; color: #fff }
 .bar { display: flex; align-items: center; justify-content: space-between; height: var(--bar); border-bottom: 1px solid #ffffff33 }
-.brand { gap: 9px; font-size: 28px; line-height: 1.1; letter-spacing: -.065em; white-space: nowrap; -webkit-text-stroke: .5px }
+.brand { gap: 9px; font-size: 28px; line-height: 1.1; letter-spacing: -.058em; white-space: nowrap; -webkit-text-stroke: .5px }
 .brand span span { color: var(--mint) }
 .brand img { width: 38px; height: 40px }
 .bar nav { display: flex; align-items: center; gap: clamp(21px,2.55vw,47px); font-size: 15px; letter-spacing: -.02em }
@@ -88,7 +89,7 @@ img { display: block; max-width: 100% }
 .place { gap: 9px; color: var(--mint); margin-bottom: 22px }
 .place .ico { width: 18px; height: 18px; stroke-width: 2.25 }
 h1, h2, h3 { text-wrap: balance }
-h1 { font-size: clamp(68px, 6.9vw, 111px); letter-spacing: -.074em; line-height: .98; -webkit-text-stroke: .016em }
+h1 { font-size: clamp(68px, 6.9vw, 111px); letter-spacing: -.059em; line-height: 1; -webkit-text-stroke: .012em }
 h1 > span:first-of-type { display: block; color: var(--mint) }
 .local h1 { font-size: clamp(55px, 5.8vw, 90px) }
 .lead { margin: 25px 0 31px; color: #e2e8e9; font-size: clamp(18px,1.42vw,22px); letter-spacing: -.018em; line-height: 1.55 }
@@ -112,7 +113,7 @@ h1 > span:first-of-type { display: block; color: var(--mint) }
 .plans { padding-block: clamp(40px,3.7vw,68px) clamp(54px,5vw,82px) }
 .heading, .pack-title, .services a, .zone-links a, summary, .credits { display: flex; align-items: center; justify-content: space-between; gap: 12px }
 .heading { margin-bottom: 28px }
-h2 { letter-spacing: -.063em; font-size: clamp(40px,3.55vw,58px); line-height: 1.07; -webkit-text-stroke: .01em }
+h2 { letter-spacing: -.055em; font-size: clamp(40px,3.55vw,58px); line-height: 1.07; -webkit-text-stroke: .01em }
 h2 span { color: #00bba4 }
 h3 { line-height: 1.18; letter-spacing: -.04em }
 .compare { border: 1px solid #cdd7da; min-height: 44px; padding: 0 18px; font-size: 14px; background: #fff }
@@ -122,6 +123,7 @@ h3 { line-height: 1.18; letter-spacing: -.04em }
 .pack { border-radius: 23px; background: white; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 0 0 1px #0e263016, 0 10px 30px #0e263005 }
 .pack.featured { box-shadow: 0 0 0 2px #1edfc1,0 10px 30px #0e26300c }
 .pack-img { position: relative; overflow: hidden; aspect-ratio: 2.25 }
+.pack-img picture { display: block; width: 100%; height: 100% }
 .pack-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s }
 .pack:first-child img { object-position: 50% 31% }
 @media (hover:hover) { .pack:hover img { transform: scale(1.045) } }
@@ -190,7 +192,7 @@ details:first-child { border-top: 1px solid var(--line) }
 details[open] { padding-bottom: 21px }
 summary { list-style: none; cursor: pointer; font-size: 18px; font-weight: 700; letter-spacing: -.03em; padding-block: 21px }
 summary::-webkit-details-marker { display: none }
-details[open] .ico:first-child { transform: rotate(45deg) }
+details[open] summary .ico { transform: rotate(45deg) }
 .split details p:not(.kicker) { margin-top: 0; font-size: 16px }
 details a { margin-top: 14px }
 footer { background: var(--dark); color: white; padding-block: 60px 30px }
@@ -211,7 +213,7 @@ footer nav a:hover { color: var(--mint) }
   .brand img { width: 34px; height: 36px }
   .bar nav { gap: 19px; font-size: 14px }
   .bar .phone { padding-inline: 16px }
-  .scene::after { background: linear-gradient(90deg,#040c10fa,#040c10bf 35%,transparent 77%),linear-gradient(#02090da8,transparent 33%,transparent 65%,#02090da1) }
+  .scene::after { background: linear-gradient(90deg,#040c10fa,#040c10ce 35%,transparent 77%),linear-gradient(#02090da8,transparent 33%,transparent 65%,#02090da1) }
   .split { gap: 5% }
   .pack-img span { top: 11px; font-size: 12px; padding: 6px 10px }
   .time { left: 11px }
@@ -230,7 +232,7 @@ footer nav a:hover { color: var(--mint) }
   .bar nav a+a { border-top: 1px solid #ffffff21 }
   .bar nav:not(.open) { display: none }
   .stage { min-height: 586px }
-  .shot img { object-position: 47% center }
+  .shot img { object-position: 52% center }
   .actions .button { font-size: 15px; min-height: 52px; padding: 13px 20px }
   .switcher { bottom: 25px }
   .cards { gap: 14px }
@@ -264,13 +266,15 @@ footer nav a:hover { color: var(--mint) }
   .switcher button { font-size: 12px; min-height: 33px; padding: 0 11px; gap: 5px }
   .place { font-size: 11px; gap: 6px; margin-bottom: 14px }
   .place .ico { width: 15px; height: 15px }
-  h1 { font-size: clamp(47px,13.8vw,75px); line-height: .99; letter-spacing: -.068em }
+  h1 { font-size: clamp(47px,13.8vw,75px); line-height: .99; letter-spacing: -.058em }
   .local h1 { font-size: clamp(37px,10.8vw,66px) }
   .lead { margin: 18px 0 22px; font-size: clamp(15px,4.15vw,18px); line-height: 1.5 }
   .actions { gap: 9px }
   .actions .button { font-size: clamp(13px,3.53vw,16px); min-height: 51px; padding: 12px; gap: 7px }
   .actions .primary { flex: 1 0 auto }
-  .actions .secondary { flex: 0 1 36% }
+  .actions .secondary { flex: 0 0 auto; min-width: 36%; white-space: nowrap }
+  .wide { display: none }
+  .compact { display: inline }
   .actions .secondary .ico { width: 15px; margin: 0 }
   .assurances { margin-top: 21px; gap: 16px; font-size: clamp(12px,3.25vw,15px) }
   .assurances span { gap: 6px }
@@ -284,7 +288,7 @@ footer nav a:hover { color: var(--mint) }
   .compare span { display: none }
   .cards, .split, .booking .split { grid-template-columns: minmax(0,1fr); gap: 32px }
   .cards { gap: 22px }
-  .pack-img { aspect-ratio: 2.65 }
+  .pack-img { aspect-ratio: 2.5 }
   .pack-img span { padding: 7px 11px; top: 14px }
   .time { left: 14px }
   .badge { right: 14px }
@@ -325,10 +329,12 @@ footer nav a:hover { color: var(--mint) }
 }
 @media (max-width: 374px) {
   .actions .button { padding: 11px 9px; font-size: 12.5px; gap: 5px }
+  .actions .secondary { min-width: 0; padding-inline: 14px }
   .actions .secondary .ico { display: none }
   .assurances { gap: 10px }
   .assurances span+span { padding-left: 10px }
   .plans h2 { font-size: 29px }
+  .lead { font-size: clamp(13px,4.1vw,15px) }
   .compare { font-size: 12px; padding-inline: 10px }
   .pack-title { font-size: 23px }
   .pack-body { padding-inline: 16px }
@@ -338,3 +344,15 @@ footer nav a:hover { color: var(--mint) }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
 }
+
+/* Mobile app support and privacy */
+.info header, .info footer { background: var(--dark); color: #fff; padding-block: 23px }
+.info .wrap { max-width: 850px }
+.info header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap }
+.info main { padding-block: clamp(40px,7vw,85px) }
+.info h1 { font-size: clamp(32px,5vw,56px); letter-spacing: -.047em; line-height: 1.12 }
+.info h2 { font-size: 23px; margin: 32px 0 10px; letter-spacing: -.035em }
+.info p { color: var(--muted); line-height: 1.7; margin-top: 12px }
+.info p a { color: var(--teal); text-decoration: underline }
+.info .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 17px }
+.info .button { min-height: 48px; padding: 13px 19px }

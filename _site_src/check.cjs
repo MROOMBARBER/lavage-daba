@@ -42,6 +42,10 @@ async function check() {
       await page.goto(root+"/");
       await ready();
       await widthCheck(width);
+      const actions = await page.locator(".actions a").evaluateAll(elements=>elements.map(a=>a.offsetHeight));
+      if (actions[0] !== actions[1]) issues.push("Button rows at "+width);
+      await page.evaluate(() => Promise.all(Array.from(document.images)
+        .filter(img=>img.getBoundingClientRect().top < innerHeight).map(img=>img.decode())));
       await snap(String(width));
       if ([1440,393,390].includes(width)) {
         await page.evaluate(() => Promise.all(Array.from(document.images, i => { i.loading="eager"; return i.decode(); })));
@@ -58,6 +62,7 @@ async function check() {
     await page.click(".menu");
     await page.click('#nav a[href="#packs"]');
     assert.equal(await page.locator(".menu").getAttribute("aria-expanded"),"false");
+    await snap("packs");
     await page.click(".compare");
     await snap("compare");
     await page.click("dialog .close");
