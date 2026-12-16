@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -19,8 +19,8 @@ jobs:
           node-version: '22'
       - run: npm install --no-package-lock
       - run: npm run build:css
-      - name: Export compiled CSS
-        run: node -e 'const s=require("fs").readFileSync("assets/tailwind.min.css","utf8");for(let i=0;i<s.length;i+=1000)console.log("CSS_CHUNK "+JSON.stringify(s.slice(i,i+1000)))'
+      - name: Verify committed CSS matches current sources
+        run: git diff --exit-code -- assets/tailwind.min.css
       - run: npm run test:static
       - run: npx playwright install --with-deps chromium webkit
       - name: Browser smoke tests
