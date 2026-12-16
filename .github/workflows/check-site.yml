@@ -1,0 +1,64 @@
+name: Lavage Daba checks
+on:
+  push:
+    branches: [redesign/mobile-first]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the static build
+        run: |
+          python3 -B _site_src/build.py
+          git diff --exit-code
+          node --check assets/site.js
+      - name: Install test tools
+        run: npm install --no-save --no-package-lock playwright@1.56.1 lighthouse@12.4.0
+      - name: Capture layouts and check ordering in Chrome
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/server.log 2>&1 &
+          sleep 1
+          node _site_src/check.cjs chromium
+      - name: Collect mobile and desktop Lighthouse reports
+        if: always()
+        run: |
+          python3 -m http.server 4174 --bind 127.0.0.1 > /tmp/lh.log 2>&1 &
+          mkdir -p reports
+          for device in mobile desktop; do
+            flags=()
+            if [ "$device" = desktop ]; then flags+=(--preset=desktop); fi
+            npx --no-install lighthouse http://127.0.0.1:4174/ "${flags[@]}" --only-categories=performance,seo,accessibility,best-practices --chrome-flags="--headless --no-sandbox" --output=json --output-path="reports/$device.json" --quiet
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: reports/
+  iphone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - name: Check booking in WebKit
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/server.log 2>&1 &
+          sleep 1
+          node _site_src/check.cjs webkit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone
+          path: reports/
