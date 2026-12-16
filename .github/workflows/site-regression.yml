@@ -1,0 +1,49 @@
+name: Site regression
+on:
+  push:
+    branches: [fix/local-tailwind-current-main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock
+      - run: npm run build:css
+      - name: Export compiled CSS
+        run: node -e 'const s=require("fs").readFileSync("assets/tailwind.min.css","utf8");for(let i=0;i<s.length;i+=1000)console.log("CSS_CHUNK "+JSON.stringify(s.slice(i,i+1000)))'
+      - run: npm run test:static
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Browser smoke tests
+        run: |
+          python3 -m http.server 4173 > /tmp/candidate.log 2>&1 &
+          npm run test:browser
+      - name: Lighthouse before and after
+        if: always()
+        run: |
+          git worktree add --detach /tmp/baseline 6bfc29f4ca0db6e01ccc104bd284be078f65d2d0
+          python3 -m http.server 4173 > /tmp/candidate-lh.log 2>&1 &
+          python3 -m http.server 4174 --directory /tmp/baseline > /tmp/baseline-lh.log 2>&1 &
+          sleep 2
+          export CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
+          mkdir -p reports
+          for port in 4174 4173; do
+            npx lighthouse "http://127.0.0.1:$port/" --only-categories=performance --chrome-flags="--headless --no-sandbox" --output=json --output-path="reports/$port.json" --quiet
+          done
+          node -e 'for(const p of [4174,4173]){const r=require("./reports/"+p+".json");console.log(p,JSON.stringify({performance:r.categories.performance.score,LCP:r.audits["largest-contentful-paint"].numericValue,CLS:r.audits["cumulative-layout-shift"].numericValue,TBT:r.audits["total-blocking-time"].numericValue}))}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-regression
+          path: |
+            assets/tailwind.min.css
+            reports/

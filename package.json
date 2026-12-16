@@ -1,0 +1,14 @@
+{
+  "name": "lavage-daba-site",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.cjs -i scripts/tailwind.css -o assets/tailwind.min.css --minify",
+    "test:static": "node scripts/check-site.cjs",
+    "test:browser": "node scripts/check-browser.cjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "playwright": "1.51.1",
+    "lighthouse": "12.4.0"
+  }
+}
