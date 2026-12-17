@@ -1,0 +1,53 @@
+name: Compile and verify local Tailwind
+on:
+  push:
+    branches: [fix/tailwind-local-current-main]
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/fix/tailwind-local-current-main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned compiler and test tools
+        run: npm install --no-save --no-package-lock tailwindcss@3.4.17 playwright@1.56.1 lighthouse@12
+      - run: npx playwright install --with-deps chromium
+      - name: Save baseline
+        run: |
+          mkdir -p "$RUNNER_TEMP/baseline"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/baseline"
+      - run: node scripts/build-tailwind.mjs
+      - name: Start baseline and candidate
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/ld-preview.log 2>&1 &
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory "$RUNNER_TEMP/baseline" > /tmp/ld-baseline.log 2>&1 &
+          sleep 2
+      - run: node scripts/browser-smoke.mjs
+      - name: Lighthouse before and after (reports, not a score gate)
+        run: |
+          mkdir -p qa-results
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          for pair in baseline:4174 candidate:4173; do
+            name=${pair%:*}; port=${pair#*:}
+            npx lighthouse "http://127.0.0.1:$port/" --chrome-flags="--headless --no-sandbox" --only-categories=performance,seo --output=json --output-path="qa-results/lighthouse-$name.json" --quiet
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lavage-daba-qa
+          path: qa-results
+      - name: Commit compiled assets to review branch only
+        run: |
+          git add -- '*.html' assets/tailwind.min.css
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Compile current Tailwind CSS after browser checks"
+            git push origin HEAD:refs/heads/fix/tailwind-local-current-main
+          fi
